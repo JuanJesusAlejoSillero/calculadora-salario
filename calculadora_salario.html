@@ -962,7 +962,7 @@
       background: linear-gradient(90deg, #a3a8b0, #c1c6d0);
     }
 
-    .segment-irpf {
+    .segment-withholding {
       background: linear-gradient(90deg, #ec8c49, #f5a97f);
     }
 
@@ -970,7 +970,7 @@
       background: linear-gradient(90deg, #6c727d, #8e95a3);
     }
 
-    html.dark-mode .segment-irpf {
+    html.dark-mode .segment-withholding {
       background: linear-gradient(90deg, #d97846, #f5a97f);
     }
 
@@ -2898,6 +2898,9 @@
       const state = ensureCalculator(calcIndex);
       const data = recalculateCalculator(calcIndex);
       const payrollData = calcularRetencionNomina(data, state);
+      const netoAnualNomina = payrollData.netoAnualNomina;
+      const porcentajeNetoAnual = data.g > 0 ? netoAnualNomina / data.g : 0;
+      const porcentajeRetencion = data.g > 0 ? payrollData.retencionAnual / data.g : 0;
       const calcId = `calc${calcIndex + 1}`;
       const salaryInputConfig = getSalaryInputConfig(state, data, salaryInputMode);
       const nm = payrollData.netoPorPaga;
@@ -3034,7 +3037,7 @@
           </div>
 
           <div class="metrics">
-            <div class="metric"><div class="metric-label">Neto anual final</div><div class="metric-value metric-net">${fmt(data.net)}</div><div class="metric-sublabel metric-net-label">${pct(data.np)} del bruto</div></div>
+            <div class="metric"><div class="metric-label">Neto anual final</div><div class="metric-value metric-net">${fmt(netoAnualNomina)}</div><div class="metric-sublabel metric-net-label">${pct(porcentajeNetoAnual)} del bruto</div></div>
             <div class="metric"><div class="metric-label">Neto por paga</div><div class="metric-value metric-netpay">${fmt(nm)}</div><div class="metric-sublabel metric-netpay-label">${state.pagas} pagas · retención ${pctRate(payrollData.tasaAplicada)}</div></div>
             <div class="metric"><div class="metric-label">Tipo de retención aplicado</div><div class="metric-value metric-irpf negative">${pctRate(payrollData.tasaAplicada)}</div><div class="metric-sublabel metric-irpf-label">${getRetentionModeDisplayLabel(payrollData.modoRetencion)} · ${fmt(payrollData.retencionAnual)} al año</div></div>
             <div class="metric"><div class="metric-label">Ajuste estimado en renta</div><div class="metric-value metric-adjustment ${adjustmentMetricClass}">${fmt(Math.abs(payrollData.ajusteAnual))}</div><div class="metric-sublabel metric-adjustment-label">${getAdjustmentLabel(payrollData.ajusteAnual)}</div></div>
@@ -3064,28 +3067,28 @@
               </summary>
               <div class="breakdown-dropdown-content social-security-rows">${renderSocialSecurityRows(data)}</div>
             </details>
+            <div class="breakdown-row"><span class="breakdown-label">Retención aplicada en nómina</span><span class="breakdown-value negative breakdown-withholding">− ${fmt(payrollData.retencionAnual)} (${pct(payrollData.tasaAplicada)})</span></div>
+            <div class="breakdown-row"><span class="breakdown-label bold">Salario neto anual final</span><span class="breakdown-value positive breakdown-net">${fmt(netoAnualNomina)}</span></div>
             <details class="breakdown-details tax-details">
               <summary class="breakdown-row breakdown-summary">
                 <span class="breakdown-summary-content">
-                  <span class="breakdown-summary-main"><span class="breakdown-label">IRPF final estimado</span><span class="breakdown-value negative breakdown-tax">− ${fmt(data.tax)} (${pct(data.ip)})</span></span>
+                  <span class="breakdown-summary-main"><span class="breakdown-label">IRPF final estimado (referencia para la renta)</span><span class="breakdown-value muted breakdown-tax">${fmt(data.tax)} (${pct(data.ip)})</span></span>
                   <span class="breakdown-chevron" aria-hidden="true">▾</span>
                 </span>
               </summary>
               <div class="breakdown-dropdown-content deduction-rows">${renderDeductionRows(data)}</div>
             </details>
-            <div class="breakdown-row"><span class="breakdown-label">Retención aplicada en nómina</span><span class="breakdown-value negative breakdown-withholding">− ${fmt(payrollData.retencionAnual)} (${pct(payrollData.tasaAplicada)})</span></div>
-            <div class="breakdown-row"><span class="breakdown-label bold">Salario neto anual final</span><span class="breakdown-value positive breakdown-net">${fmt(data.net)}</span></div>
           </div>
 
           <div class="chart-bar">
-            <div class="chart-segment segment-net" style="width: ${(data.np * 100).toFixed(1)}%"></div>
+            <div class="chart-segment segment-net" style="width: ${(porcentajeNetoAnual * 100).toFixed(1)}%"></div>
             <div class="chart-segment segment-ss" style="width: ${(data.sp * 100).toFixed(1)}%"></div>
-            <div class="chart-segment segment-irpf" style="width: ${(data.ip * 100).toFixed(1)}%"></div>
+            <div class="chart-segment segment-withholding" style="width: ${(porcentajeRetencion * 100).toFixed(1)}%"></div>
           </div>
           <div class="legend">
-            <div class="legend-item"><span class="legend-dot segment-net"></span>Neto ${pct(data.np)}</div>
+            <div class="legend-item"><span class="legend-dot segment-net"></span>Neto ${pct(porcentajeNetoAnual)}</div>
             <div class="legend-item"><span class="legend-dot segment-ss"></span>SS ${pct(data.sp)}</div>
-            <div class="legend-item"><span class="legend-dot segment-irpf"></span>IRPF ${pct(data.ip)}</div>
+            <div class="legend-item"><span class="legend-dot segment-withholding"></span>Retención ${pct(porcentajeRetencion)}</div>
           </div>
 
           <div class="paycheck-breakdown">
@@ -3110,6 +3113,9 @@
       const state = ensureCalculator(calcIndex);
       const data = recalculateCalculator(calcIndex);
       const payrollData = calcularRetencionNomina(data, state);
+      const netoAnualNomina = payrollData.netoAnualNomina;
+      const porcentajeNetoAnual = data.g > 0 ? netoAnualNomina / data.g : 0;
+      const porcentajeRetencion = data.g > 0 ? payrollData.retencionAnual / data.g : 0;
       const salaryInputConfig = getSalaryInputConfig(state, data, salaryInputMode);
       const nm = payrollData.netoPorPaga;
       const gm = payrollData.brutoPorPaga;
@@ -3194,10 +3200,8 @@
         }
       }
 
-      calcDiv.querySelector('.metric-net').textContent = fmt(data.net);
-
-      calcDiv.querySelector('.metric-net').textContent = fmt(data.net);
-      calcDiv.querySelector('.metric-net-label').textContent = pct(data.np) + ' del bruto';
+      calcDiv.querySelector('.metric-net').textContent = fmt(netoAnualNomina);
+      calcDiv.querySelector('.metric-net-label').textContent = pct(porcentajeNetoAnual) + ' del bruto';
       calcDiv.querySelector('.metric-netpay').textContent = fmt(nm);
       calcDiv.querySelector('.metric-netpay-label').textContent = `${state.pagas} pagas · retención ${pctRate(payrollData.tasaAplicada)}`;
       calcDiv.querySelector('.metric-irpf').textContent = pctRate(payrollData.tasaAplicada);
@@ -3216,18 +3220,18 @@
       calcDiv.querySelector('.breakdown-company-cost').textContent = fmt(data.costeEmpresa);
       calcDiv.querySelector('.breakdown-company-ss').innerHTML = `+ ${fmt(data.ssEmpresa)}`;
       calcDiv.querySelector('.employer-social-security-rows').innerHTML = renderEmployerSocialSecurityRows(data);
-      calcDiv.querySelector('.breakdown-tax').innerHTML = `− ${fmt(data.tax)} (${pct(data.ip)})`;
+      calcDiv.querySelector('.breakdown-tax').innerHTML = `${fmt(data.tax)} (${pct(data.ip)})`;
       calcDiv.querySelector('.deduction-rows').innerHTML = renderDeductionRows(data);
       calcDiv.querySelector('.breakdown-withholding').innerHTML = `− ${fmt(payrollData.retencionAnual)} (${pct(payrollData.tasaAplicada)})`;
-      calcDiv.querySelector('.breakdown-net').textContent = fmt(data.net);
-      calcDiv.querySelector('.chart-segment.segment-net').style.width = `${(data.np * 100).toFixed(1)}%`;
+      calcDiv.querySelector('.breakdown-net').textContent = fmt(netoAnualNomina);
+      calcDiv.querySelector('.chart-segment.segment-net').style.width = `${(porcentajeNetoAnual * 100).toFixed(1)}%`;
       calcDiv.querySelector('.chart-segment.segment-ss').style.width = `${(data.sp * 100).toFixed(1)}%`;
-      calcDiv.querySelector('.chart-segment.segment-irpf').style.width = `${(data.ip * 100).toFixed(1)}%`;
+      calcDiv.querySelector('.chart-segment.segment-withholding').style.width = `${(porcentajeRetencion * 100).toFixed(1)}%`;
       const legend = calcDiv.querySelectorAll('.legend-item');
       if (legend.length >= 3) {
-        legend[0].innerHTML = `<span class="legend-dot segment-net"></span>Neto ${pct(data.np)}`;
+        legend[0].innerHTML = `<span class="legend-dot segment-net"></span>Neto ${pct(porcentajeNetoAnual)}`;
         legend[1].innerHTML = `<span class="legend-dot segment-ss"></span>SS ${pct(data.sp)}`;
-        legend[2].innerHTML = `<span class="legend-dot segment-irpf"></span>IRPF ${pct(data.ip)}`;
+        legend[2].innerHTML = `<span class="legend-dot segment-withholding"></span>Retención ${pct(porcentajeRetencion)}`;
       }
       calcDiv.querySelector('.paycheck-helper').textContent = getPaycheckHelperText(payrollData.modoRetencion);
       calcDiv.querySelector('.paycheck-gm').textContent = fmt(gm);
