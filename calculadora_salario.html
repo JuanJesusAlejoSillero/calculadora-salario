@@ -8,7 +8,12 @@
   <script>
     (function () {
       const storageKey = 'theme';
-      const storedTheme = localStorage.getItem(storageKey);
+      let storedTheme = null;
+      try {
+        storedTheme = localStorage.getItem(storageKey);
+      } catch {
+        storedTheme = null;
+      }
       const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const resolvedTheme = storedTheme === 'light' || storedTheme === 'dark'
         ? storedTheme
@@ -33,7 +38,6 @@
       --accent-red: #e35f5f;
       --accent-orange: #ec8c49;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
       --shadow-lg: 0 12px 20px -8px rgba(0, 0, 0, 0.08);
     }
 
@@ -51,7 +55,6 @@
       --accent-red: #ff7d7d;
       --accent-orange: #ffb976;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.15);
-      --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
       --shadow-lg: 0 12px 20px -8px rgba(0, 0, 0, 0.4);
     }
 
@@ -1087,14 +1090,6 @@
       margin-inline-end: auto;
     }
 
-    .header-toolbar.is-wrapped {
-      justify-content: center;
-    }
-
-    .header-toolbar.is-wrapped > .nav-link {
-      margin-inline-end: 0;
-    }
-
     .page-notes {
       display: grid;
       gap: 1rem;
@@ -1195,6 +1190,8 @@
       .children-main-row,
       .children-exact-wrapper {
         align-items: stretch;
+        flex-direction: column;
+        gap: 0.65rem;
       }
 
       .inline-input-with-suffix,
@@ -1206,13 +1203,6 @@
       .company-atep-input,
       .withholding-rate-input {
         width: 100%;
-      }
-
-      .inline-select,
-      .children-main-row,
-      .children-exact-wrapper {
-        flex-direction: column;
-        gap: 0.65rem;
       }
 
       .inline-select select,
@@ -2813,11 +2803,27 @@
       };
     }
 
-    function readStoredSalaryState() {
+    function readStoredValue(key) {
       try {
-        const rawValue = localStorage.getItem(salaryCalculatorStateStorageKey);
-        if (!rawValue) return null;
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    }
 
+    function writeStoredValue(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Almacenamiento no disponible (modo privado, cuota llena, etc.).
+      }
+    }
+
+    function readStoredSalaryState() {
+      const rawValue = readStoredValue(salaryCalculatorStateStorageKey);
+      if (!rawValue) return null;
+
+      try {
         const parsedValue = JSON.parse(rawValue);
         return parsedValue && typeof parsedValue === 'object' ? parsedValue : null;
       } catch {
@@ -2846,8 +2852,8 @@
         calculators: calculators.map((state) => serializeCalculatorState(state))
       };
 
-      localStorage.setItem(salaryInputModeStorageKey, salaryInputMode);
-      localStorage.setItem(salaryCalculatorStateStorageKey, JSON.stringify(payload));
+      writeStoredValue(salaryInputModeStorageKey, salaryInputMode);
+      writeStoredValue(salaryCalculatorStateStorageKey, JSON.stringify(payload));
     }
 
     let currentMode = 'single';
@@ -3282,7 +3288,7 @@
     }
 
     function isFiscalCollapsed(calcIndex) {
-      return localStorage.getItem(`fiscalCollapsed-${calcIndex}`) === '1';
+      return readStoredValue(`fiscalCollapsed-${calcIndex}`) === '1';
     }
 
     function restoreFiscalCollapsedStates() {
@@ -3464,7 +3470,7 @@
     function resolveSalaryInputMode(savedState = null) {
       const savedMode = savedState && typeof savedState.salaryInputMode === 'string'
         ? savedState.salaryInputMode
-        : localStorage.getItem(salaryInputModeStorageKey);
+        : readStoredValue(salaryInputModeStorageKey);
 
       return normalizeSalaryInputMode(savedMode);
     }
@@ -3482,7 +3488,7 @@
       updateSalaryModeSelector(salaryInputMode);
 
       if (persistPreference) {
-        localStorage.setItem(salaryInputModeStorageKey, salaryInputMode);
+        writeStoredValue(salaryInputModeStorageKey, salaryInputMode);
       }
 
       if (rerender) {
@@ -3510,7 +3516,7 @@
     }
 
     function resolveTheme() {
-      const savedTheme = localStorage.getItem(themeStorageKey);
+      const savedTheme = readStoredValue(themeStorageKey);
 
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
@@ -3535,10 +3541,9 @@
       if (!header) return;
       const calcIndex = header.dataset.calcIndex;
       const fiscalGroup = header.parentElement;
-      const body = fiscalGroup.querySelector('.fiscal-body');
       const isCollapsed = fiscalGroup.classList.toggle('collapsed');
       header.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-      localStorage.setItem(`fiscalCollapsed-${calcIndex}`, isCollapsed ? '1' : '0');
+      writeStoredValue(`fiscalCollapsed-${calcIndex}`, isCollapsed ? '1' : '0');
     });
 
     document.addEventListener('keydown', (e) => {
@@ -3554,14 +3559,14 @@
       updateThemeToggle(theme);
 
       if (persistPreference) {
-        localStorage.setItem(themeStorageKey, theme);
+        writeStoredValue(themeStorageKey, theme);
       }
     }
 
     applyTheme(resolveTheme(), false);
 
     systemThemeQuery.addEventListener('change', (event) => {
-      const savedTheme = localStorage.getItem(themeStorageKey);
+      const savedTheme = readStoredValue(themeStorageKey);
 
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return;
@@ -3601,15 +3606,6 @@
     applyCurrentMode(currentMode, false);
     renderCalculators();
 
-    // Detect when header-toolbar items wrap to a new line and center them
-    function checkHeaderWrap() {
-      const isNarrow = window.matchMedia('(max-width: 768px)').matches;
-      document.querySelectorAll('.header-toolbar').forEach(tb => {
-        tb.classList.toggle('is-wrapped', isNarrow);
-      });
-    }
-    checkHeaderWrap();
-    window.addEventListener('resize', checkHeaderWrap);
   </script>
 </body>
 
