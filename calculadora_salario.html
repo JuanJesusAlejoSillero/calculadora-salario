@@ -2410,7 +2410,8 @@
     const BASE_GROSS_RANGE_MAX = 300000;
     const MAX_SUPPORTED_GROSS = 1500000;
     const GROSS_INPUT_STEP = 100;
-    const NET_TARGET_INPUT_STEP = 1;
+    const NET_TARGET_INPUT_STEP = 0.01;
+    const NET_TARGET_RANGE_STEP = 1;
     const MIN_COMPARE_CALCULATORS = 2;
     const MAX_COMPARE_CALCULATORS = 10;
 
@@ -2588,10 +2589,14 @@
       return calculateDataForGross(state.bruto, state);
     }
 
-    function getMaxNetTargetPerPay(state) {
-      const maxData = calculateDataForGross(MAX_SUPPORTED_GROSS, state);
+    function getMaxNetTargetPerPay(state, maxGross = MAX_SUPPORTED_GROSS) {
+      const maxData = calculateDataForGross(maxGross, state);
       const payrollData = calcularRetencionNomina(maxData, state);
       return Math.max(0, Math.floor(payrollData.netoPorPaga));
+    }
+
+    function getNetTargetRangeMax(state) {
+      return getMaxNetTargetPerPay(state, getAnnualGrossInputMax(state.bruto));
     }
 
     function clampNetTargetPerPay(value, state) {
@@ -2684,13 +2689,13 @@
 
     function getSalaryInputConfig(state, data, salaryInputMode) {
       if (salaryInputMode === 'net') {
-        const maxTarget = getMaxNetTargetPerPay(state);
+        const maxTarget = getNetTargetRangeMax(state);
 
         return {
           sectionLabel: getNetTargetSectionLabel(state.pagas),
           rangeValue: state.netoObjetivoPaga,
           rangeMax: maxTarget,
-          rangeStep: NET_TARGET_INPUT_STEP,
+          rangeStep: NET_TARGET_RANGE_STEP,
           inputValue: fmt(state.netoObjetivoPaga),
           rangeMaxLabel: `${fmtPlain(maxTarget)} €`,
           showEstimate: true,
