@@ -3279,15 +3279,42 @@
       persistSalaryState();
     }
 
+    function captureOpenDetails() {
+      const openKeys = new Set();
+      document.querySelectorAll('.calculator').forEach((calcDiv) => {
+        const calcIndex = calcDiv.dataset.calcIndex;
+        calcDiv.querySelectorAll('details[open]').forEach((details) => {
+          const key = details.className || details.dataset.detailsKey || 'details';
+          openKeys.add(`${calcIndex}:${key}`);
+        });
+      });
+      return openKeys;
+    }
+
+    function restoreOpenDetails(openKeys) {
+      if (!openKeys.size) return;
+      document.querySelectorAll('.calculator').forEach((calcDiv) => {
+        const calcIndex = calcDiv.dataset.calcIndex;
+        calcDiv.querySelectorAll('details').forEach((details) => {
+          const key = details.className || details.dataset.detailsKey || 'details';
+          if (openKeys.has(`${calcIndex}:${key}`)) {
+            details.open = true;
+          }
+        });
+      });
+    }
+
     function renderCalculators() {
       const container = document.getElementById('calculatorsContainer');
       const visibleCount = getVisibleCalculatorCount();
+      const openDetails = captureOpenDetails();
       container.innerHTML = Array.from({ length: visibleCount }, (_, calcIndex) => renderCalculator(calcIndex)).join('');
       container.classList.remove('single-mode', 'compare-mode');
       container.classList.add(currentMode === 'single' ? 'single-mode' : 'compare-mode');
       updateCompareControls();
       attachEventListeners();
       restoreFiscalCollapsedStates();
+      restoreOpenDetails(openDetails);
       persistSalaryState();
     }
 
