@@ -3189,10 +3189,8 @@
       const childrenExactInput = calcDiv.querySelector('.children-exact-input');
       if (childrenExactWrapper) {
         childrenExactWrapper.hidden = normalizaNumeroHijos(state.hijos) < 5;
-      } if (document.activeElement !== childrenExactInput) {
-        childrenExactInput.value = Math.max(5, normalizaNumeroHijos(state.hijos));
       }
-      if (childrenExactInput) {
+      if (childrenExactInput && document.activeElement !== childrenExactInput) {
         childrenExactInput.value = Math.max(5, normalizaNumeroHijos(state.hijos));
       }
 
@@ -3396,9 +3394,21 @@
         });
       });
       document.querySelectorAll('.children-exact-input').forEach(input => {
+        input.addEventListener('focus', function () {
+          this.select();
+        });
+
         input.addEventListener('input', function () {
           const calcIndex = Number(this.dataset.calcIndex);
+          if (this.value === '') return;
           calculators[calcIndex].hijos = Math.max(5, normalizaNumeroHijos(this.value) || 5);
+          updateCalculatorUI(calcIndex);
+        });
+
+        input.addEventListener('change', function () {
+          const calcIndex = Number(this.dataset.calcIndex);
+          calculators[calcIndex].hijos = Math.max(5, normalizaNumeroHijos(this.value) || 5);
+          this.value = calculators[calcIndex].hijos;
           updateCalculatorUI(calcIndex);
         });
       });
