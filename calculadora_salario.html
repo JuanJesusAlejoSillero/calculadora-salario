@@ -2412,6 +2412,7 @@
     const BASE_GROSS_RANGE_MAX = 300000;
     const MAX_SUPPORTED_GROSS = 1500000;
     const GROSS_INPUT_STEP = 100;
+    const GROSS_FINE_STEP = 1;
     const NET_TARGET_INPUT_STEP = 0.01;
     const NET_TARGET_RANGE_STEP = 1;
     const MIN_COMPARE_CALCULATORS = 2;
@@ -2646,11 +2647,11 @@
       }
 
       const candidateGrosses = Array.from(new Set([
-        clampAnnualGross(roundToStep(low, GROSS_INPUT_STEP)),
-        clampAnnualGross(roundToStep(high, GROSS_INPUT_STEP)),
-        clampAnnualGross(roundToStep(bestGross, GROSS_INPUT_STEP)),
-        clampAnnualGross(Math.floor(bestGross / GROSS_INPUT_STEP) * GROSS_INPUT_STEP),
-        clampAnnualGross(Math.ceil(bestGross / GROSS_INPUT_STEP) * GROSS_INPUT_STEP)
+        clampAnnualGross(roundToStep(low, GROSS_FINE_STEP)),
+        clampAnnualGross(roundToStep(high, GROSS_FINE_STEP)),
+        clampAnnualGross(roundToStep(bestGross, GROSS_FINE_STEP)),
+        clampAnnualGross(Math.floor(bestGross / GROSS_FINE_STEP) * GROSS_FINE_STEP),
+        clampAnnualGross(Math.ceil(bestGross / GROSS_FINE_STEP) * GROSS_FINE_STEP)
       ]));
 
       let closestGross = candidateGrosses[0] || 0;
