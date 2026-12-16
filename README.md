@@ -41,7 +41,7 @@ Los resultados proporcionados por la herramienta son **meramente orientativos** 
 4. Selecciona el territorio, el tipo de contrato, el grupo y la modalidad de cotización, la prima AT/EP aplicable, el número de hijos, si aplica familia numerosa, la edad y la situación de discapacidad.
 5. Si seleccionas `5 o más hijos`, introduce además el número exacto para no perder el mínimo por descendientes adicional.
 6. Elige el número de pagas al año.
-7. Deja `Retención en nómina` en `Calculada` para usar la estimación automática, o cambia a `Personalizada` e introduce el porcentaje si quieres simular una retención distinta.
+7. Deja `Retención en nómina` en `Calculada` para usar la estimación automática, o cambia a `Personalizada` (se inicializa con el tipo calculado) e introduce el porcentaje si quieres simular una retención distinta.
 
 La calculadora recuerda automáticamente en el mismo navegador el tema, el modo `bruto anual` o `neto por paga`, el modo `Calcular` o `Comparar salarios`, el número de escenarios visibles y los últimos importes, perfiles fiscales/laborales y ajustes de retención introducidos en cada escenario.
 
