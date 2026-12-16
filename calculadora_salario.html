@@ -2393,6 +2393,26 @@
     // Formateadores
     function fmt(n) { return Number(n).toLocaleString('es-ES', {useGrouping:'always', minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €'; }
     function fmtPlain(n) { return Number(n).toLocaleString('es-ES', {useGrouping:'always', minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+
+    // Acepta importes en formato español: "40.000", "40.000,50", "40000,5" o "40.000,00 €".
+    function parseSpanishAmount(rawValue) {
+      const cleaned = String(rawValue ?? '').replace(/[^\d.,-]/g, '');
+      if (!cleaned) return 0;
+
+      let normalized;
+      if (cleaned.includes(',') && cleaned.includes('.')) {
+        normalized = cleaned.replace(/\./g, '').replace(',', '.');
+      } else if (cleaned.includes(',')) {
+        normalized = cleaned.replace(',', '.');
+      } else if (/^-?\d{1,3}(\.\d{3})+$/.test(cleaned)) {
+        normalized = cleaned.replace(/\./g, '');
+      } else {
+        normalized = cleaned;
+      }
+
+      const parsed = Number(normalized);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
     function pct(n) { return ((n || 0) * 100).toFixed(1) + '%'; }
     function pctRate(n) { return ((n || 0) * 100).toFixed(2).replace('.', ',') + '%'; }
 
@@ -2929,7 +2949,7 @@
           
           <div class="section">
             <label class="label salary-section-label" for="${salaryRangeId}">${salaryInputConfig.sectionLabel}</label>
-            <input id="${salaryInputId}" type="text" inputmode="numeric" value="${salaryInputConfig.inputValue}" class="salary-display salary-display-input" data-calc-index="${calcIndex}" aria-live="polite">
+            <input id="${salaryInputId}" type="text" inputmode="decimal" value="${salaryInputConfig.inputValue}" class="salary-display salary-display-input" data-calc-index="${calcIndex}">
             <input id="${salaryRangeId}" type="range" min="0" max="${salaryInputConfig.rangeMax}" step="${salaryInputConfig.rangeStep}" value="${salaryInputConfig.rangeValue}" class="salary-range" data-calc-index="${calcIndex}" aria-describedby="${calcId}-salary-limits">
             <div class="range-limits" id="${calcId}-salary-limits"><span class="range-limit-start">0 €</span><span class="range-limit-end">${salaryInputConfig.rangeMaxLabel}</span></div>
             <div class="input-mode-result" ${salaryInputConfig.showEstimate ? '' : 'hidden'}>
@@ -3281,7 +3301,7 @@
         el.addEventListener('input', function () {
           const calcIndex = Number(this.dataset.calcIndex);
           const state = ensureCalculator(calcIndex);
-          const num = parseFloat(this.value.replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+          const num = parseSpanishAmount(this.value);
 
           if (salaryInputMode === 'net') {
             state.netoObjetivoPaga = clampNetTargetPerPay(num, state);
@@ -3294,6 +3314,12 @@
 
         el.addEventListener('focus', function () {
           this.select();
+        });
+
+        el.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') {
+            this.blur();
+          }
         });
 
         el.addEventListener('blur', function () {
