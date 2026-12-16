@@ -51,7 +51,7 @@ Si lo deseas, puedes activar el modo **Comparar salarios** para ver entre 2 y 10
 
 ## 🧮 Características
 
-- Salario bruto anual ajustable entre 0 € y 300.000 €.
+- Salario bruto anual ajustable entre 0 € y 300.000 € en el deslizador, ampliable automáticamente hasta 1.500.000 € al introducir importes superiores.
 - Cálculo inverso del bruto anual a partir del neto mensual o del neto por paga.
 - Cálculo en 12, 13, 14, 15 o 16 pagas.
 - Escala diferenciada según territorio, incluyendo territorios forales y la deducción específica de Ceuta y Melilla.

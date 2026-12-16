@@ -1332,11 +1332,12 @@
           • <strong>Coste empresa estimado</strong>: se modelan las cuotas empresariales fijas del Régimen General 2026
           (23,60% por contingencias comunes; desempleo 5,50% o 6,70% según contrato; FOGASA 0,20%; formación
           profesional 0,60%; MEI 0,75%; y cuota de solidaridad si procede). La prima de accidentes de trabajo y
-          enfermedades profesionales depende de la actividad o del CNAE y no se incluye en esta versión.<br>
+          enfermedades profesionales depende de la actividad o del CNAE, por lo que debes introducirla manualmente en
+          el campo <strong>Prima AT/EP empresa</strong>; si la dejas en 0%, el coste empresa no la incluirá.<br>
           • Los casos con cambio de residencia dentro del año o con rentas obtenidas fuera de Ceuta/Melilla no se
           prorratean en esta versión.<br>
           • <strong>Edad del contribuyente</strong>: A partir de 65 años se añaden 1.150€ al mínimo personal; desde 75
-          años, 8.100€ total (5.550€ + 2.550€).<br>
+          años se añaden otros 1.400€, hasta un total de 8.100€ (5.550€ + 1.150€ + 1.400€).<br>
           • <strong>Importante</strong>: el IRPF mostrado es una <strong>estimación anual</strong> de cuota final. La
           retención exacta de nómina depende de la situación declarada en el modelo 145, de regularizaciones del pagador
           y de supuestos no modelados en esta versión.
@@ -1723,7 +1724,7 @@
 
     // Mínimo por edad (basado en rangos)
     function minimoPorEdad(rangoEdad) {
-      if (rangoEdad === "75+") return 8100;   // 5.550 + 2.550
+      if (rangoEdad === "75+") return 8100;   // 5.550 + 1.150 + 1.400
       if (rangoEdad === "65-74") return 6700; // 5.550 + 1.150
       return MINIMO_PERSONAL_BASE;             // menor de 65
     }
