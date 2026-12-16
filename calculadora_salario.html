@@ -2872,11 +2872,7 @@
     function ensureCalculator(calcIndex) {
       if (!calculators[calcIndex]) {
         const nextState = createCalculatorState();
-
-        if (!Number.isFinite(nextState.netoObjetivoPaga) || nextState.netoObjetivoPaga < 0) {
-          syncNetTargetFromGross(nextState);
-        }
-
+        syncNetTargetFromGross(nextState);
         calculators[calcIndex] = nextState;
       }
 
