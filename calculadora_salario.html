@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>Calculadora Salario · España 2026</title>
+  <meta name="description" content="Calculadora offline de salario bruto y neto en España: IRPF por comunidad autónoma, cotizaciones a la Seguridad Social, coste empresa y modo comparativo.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
   <script>
     (function () {
       const storageKey = 'theme';
@@ -446,13 +448,6 @@
       outline: none;
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       cursor: text;
-      -moz-appearance: textfield;
-    }
-
-    .salary-display-input::-webkit-outer-spin-button,
-    .salary-display-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
     }
 
     .salary-display-input:hover {
@@ -1659,6 +1654,7 @@
       tranche3: 0.0122
     };
     const GASTOS_DEDUCIBLES = 2000;
+    const MAX_HIJOS = 20;
     const MINIMO_PERSONAL_BASE = 5550;
     const REDUCCION_TRABAJO_TRAMO1 = 14852;
     const REDUCCION_TRABAJO_TRAMO2 = 17673.52;
@@ -1895,7 +1891,7 @@
     }
 
     function normalizaNumeroHijos(hijos) {
-      return Math.max(0, Math.round(Number(hijos) || 0));
+      return Math.min(MAX_HIJOS, Math.max(0, Math.round(Number(hijos) || 0)));
     }
 
     function formatPercentageInput(value) {
@@ -2956,9 +2952,9 @@
           <div class="calc-title">${calcTitle}</div>
           
           <div class="section">
-            <label class="label salary-section-label" for="${salaryRangeId}">${salaryInputConfig.sectionLabel}</label>
+            <label class="label salary-section-label" for="${salaryInputId}">${salaryInputConfig.sectionLabel}</label>
             <input id="${salaryInputId}" type="text" inputmode="decimal" value="${salaryInputConfig.inputValue}" class="salary-display salary-display-input" data-calc-index="${calcIndex}">
-            <input id="${salaryRangeId}" type="range" min="0" max="${salaryInputConfig.rangeMax}" step="${salaryInputConfig.rangeStep}" value="${salaryInputConfig.rangeValue}" class="salary-range" data-calc-index="${calcIndex}" aria-describedby="${calcId}-salary-limits">
+            <input id="${salaryRangeId}" type="range" min="0" max="${salaryInputConfig.rangeMax}" step="${salaryInputConfig.rangeStep}" value="${salaryInputConfig.rangeValue}" class="salary-range" data-calc-index="${calcIndex}" aria-label="${salaryInputConfig.sectionLabel}" aria-describedby="${calcId}-salary-limits">
             <div class="range-limits" id="${calcId}-salary-limits"><span class="range-limit-start">0 €</span><span class="range-limit-end">${salaryInputConfig.rangeMaxLabel}</span></div>
             <div class="input-mode-result" ${salaryInputConfig.showEstimate ? '' : 'hidden'}>
               <span>Bruto anual estimado</span>
@@ -3012,7 +3008,7 @@
               </div>
               <div class="children-exact-wrapper" ${normalizaNumeroHijos(state.hijos) >= 5 ? '' : 'hidden'}>
                 <label for="${childrenExactId}">Si son 5 o más, número exacto:</label>
-                <input id="${childrenExactId}" type="number" min="5" step="1" value="${Math.max(5, normalizaNumeroHijos(state.hijos))}" class="children-exact-input" data-calc-index="${calcIndex}" inputmode="numeric">
+                <input id="${childrenExactId}" type="number" min="5" max="${MAX_HIJOS}" step="1" value="${Math.max(5, normalizaNumeroHijos(state.hijos))}" class="children-exact-input" data-calc-index="${calcIndex}" inputmode="numeric">
               </div>
             </div>
             <div class="inline-select inline-gap">
