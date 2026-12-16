@@ -3390,7 +3390,15 @@
       document.querySelectorAll('.retention-mode-btn').forEach(button => {
         button.addEventListener('click', function () {
           const calcIndex = Number(this.dataset.calcIndex);
-          calculators[calcIndex].retencionMode = normalizaModoRetencion(this.dataset.retencionMode);
+          const state = calculators[calcIndex];
+          const nextMode = normalizaModoRetencion(this.dataset.retencionMode);
+
+          if (nextMode === 'personalizada' && state.retencionMode !== 'personalizada') {
+            const payrollData = calcularRetencionNomina(recalculateCalculator(calcIndex), state);
+            state.retencionPctPersonalizada = normalizaRetencionPersonalizada(payrollData.tasaOficial * 100);
+          }
+
+          state.retencionMode = nextMode;
           updateCalculatorUI(calcIndex);
         });
       });
