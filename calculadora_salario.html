@@ -2406,7 +2406,7 @@
       const parsed = Number(normalized);
       return Number.isFinite(parsed) ? parsed : 0;
     }
-    function pct(n) { return ((n || 0) * 100).toFixed(1) + '%'; }
+    function pct(n) { return ((n || 0) * 100).toFixed(1).replace('.', ',') + '%'; }
     function pctRate(n) { return ((n || 0) * 100).toFixed(2).replace('.', ',') + '%'; }
 
     const BASE_GROSS_RANGE_MAX = 300000;
