@@ -3277,7 +3277,23 @@
       container.classList.add(currentMode === 'single' ? 'single-mode' : 'compare-mode');
       updateCompareControls();
       attachEventListeners();
+      restoreFiscalCollapsedStates();
       persistSalaryState();
+    }
+
+    function isFiscalCollapsed(calcIndex) {
+      return localStorage.getItem(`fiscalCollapsed-${calcIndex}`) === '1';
+    }
+
+    function restoreFiscalCollapsedStates() {
+      document.querySelectorAll('.fiscal-group').forEach((group) => {
+        const header = group.querySelector('.fiscal-header');
+        if (!header) return;
+
+        const isCollapsed = isFiscalCollapsed(header.dataset.calcIndex);
+        group.classList.toggle('collapsed', isCollapsed);
+        header.setAttribute('aria-expanded', String(!isCollapsed));
+      });
     }
 
     function attachEventListeners() {
@@ -3584,17 +3600,6 @@
     applySalaryInputMode(resolveSalaryInputMode(restoredSalaryState), false, false);
     applyCurrentMode(currentMode, false);
     renderCalculators();
-
-    // Restore fiscal group collapsed states
-    document.querySelectorAll('.fiscal-group').forEach((group) => {
-      const header = group.querySelector('.fiscal-header');
-      if (!header) return;
-      const calcIndex = header.dataset.calcIndex;
-      if (localStorage.getItem(`fiscalCollapsed-${calcIndex}`) === '1') {
-        group.classList.add('collapsed');
-        header.setAttribute('aria-expanded', 'false');
-      }
-    });
 
     // Detect when header-toolbar items wrap to a new line and center them
     function checkHeaderWrap() {
