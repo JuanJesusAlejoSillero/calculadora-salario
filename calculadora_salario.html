@@ -3387,9 +3387,14 @@
         });
       });
       document.querySelectorAll('.company-atep-input').forEach(input => {
-        input.addEventListener('change', function () {
+        input.addEventListener('input', function () {
           const calcIndex = Number(this.dataset.calcIndex);
           calculators[calcIndex].primaAtep = normalizaPrimaAtep(this.value);
+          updateCalculatorUI(calcIndex);
+        });
+
+        input.addEventListener('blur', function () {
+          const calcIndex = Number(this.dataset.calcIndex);
           updateCalculatorUI(calcIndex);
         });
       });
@@ -3413,6 +3418,11 @@
           const calcIndex = Number(this.dataset.calcIndex);
           calculators[calcIndex].retencionMode = 'personalizada';
           calculators[calcIndex].retencionPctPersonalizada = normalizaRetencionPersonalizada(this.value);
+          updateCalculatorUI(calcIndex);
+        });
+
+        input.addEventListener('blur', function () {
+          const calcIndex = Number(this.dataset.calcIndex);
           updateCalculatorUI(calcIndex);
         });
       });
