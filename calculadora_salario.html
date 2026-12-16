@@ -3295,14 +3295,21 @@
       return readStoredValue(`fiscalCollapsed-${calcIndex}`) === '1';
     }
 
+    function setFiscalGroupCollapsed(group, isCollapsed) {
+      const header = group.querySelector('.fiscal-header');
+      const body = group.querySelector('.fiscal-body');
+
+      group.classList.toggle('collapsed', isCollapsed);
+      if (header) header.setAttribute('aria-expanded', String(!isCollapsed));
+      if (body) body.inert = isCollapsed;
+    }
+
     function restoreFiscalCollapsedStates() {
       document.querySelectorAll('.fiscal-group').forEach((group) => {
         const header = group.querySelector('.fiscal-header');
         if (!header) return;
 
-        const isCollapsed = isFiscalCollapsed(header.dataset.calcIndex);
-        group.classList.toggle('collapsed', isCollapsed);
-        header.setAttribute('aria-expanded', String(!isCollapsed));
+        setFiscalGroupCollapsed(group, isFiscalCollapsed(header.dataset.calcIndex));
       });
     }
 
@@ -3563,8 +3570,8 @@
       if (!header) return;
       const calcIndex = header.dataset.calcIndex;
       const fiscalGroup = header.parentElement;
-      const isCollapsed = fiscalGroup.classList.toggle('collapsed');
-      header.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      const isCollapsed = !fiscalGroup.classList.contains('collapsed');
+      setFiscalGroupCollapsed(fiscalGroup, isCollapsed);
       writeStoredValue(`fiscalCollapsed-${calcIndex}`, isCollapsed ? '1' : '0');
     });
 
