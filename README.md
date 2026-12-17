@@ -66,7 +66,7 @@ Si lo deseas, puedes activar el modo **Comparar salarios** para ver entre 2 y 10
 - Retención en nómina configurable en modo calculada o personalizada para simular solicitudes voluntarias al pagador.
 - Separación entre `IRPF final estimado` y `retención aplicada en nómina`, con ajuste estimado en la renta cuando no coinciden.
 - Modo comparación para evaluar entre 2 y 10 escenarios simultáneos.
-- Tema oscuro y claro y detección automática del modo preferido en la primera visita.
+- Tema oscuro y claro y detección automática del modo preferido en la primera visita, con contraste revisado y foco de teclado visible en ambos temas.
 - Persistencia local automática del último estado de uso: modo salarial, modo simple o comparativo, número de escenarios y valores introducidos en cada calculadora.
 - Funcionamiento completamente offline, sin necesidad de conexión a Internet.
 
