@@ -33,11 +33,13 @@
       --border-color: #e6e3db;
       --text-primary: #1f1e1b;
       --text-secondary: #5c5a55;
-      --text-tertiary: #85827b;
+      --text-tertiary: #6f6c66;
       --accent-blue: #6c47ff;
-      --accent-blue-hover: #8a6bff;
-      --accent-green: #0b8f6e;
-      --accent-red: #e35f5f;
+      --accent-blue-hover: #5b36e0;
+      --accent-blue-rgb: 108, 71, 255;
+      --on-accent: #ffffff;
+      --accent-green: #087a5d;
+      --accent-red: #c53b3b;
       --accent-orange: #ec8c49;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.05);
       --shadow-lg: 0 12px 20px -8px rgba(0, 0, 0, 0.08);
@@ -50,9 +52,11 @@
       --border-color: #2c313a;
       --text-primary: #eceff4;
       --text-secondary: #b3b9c5;
-      --text-tertiary: #8a8f99;
-      --accent-blue: #8a6bff;
-      --accent-blue-hover: #a07eff;
+      --text-tertiary: #9aa0ab;
+      --accent-blue: #9b7dff;
+      --accent-blue-hover: #b39cff;
+      --accent-blue-rgb: 155, 125, 255;
+      --on-accent: #0a0c10;
       --accent-green: #3dd0c7;
       --accent-red: #ff7d7d;
       --accent-orange: #ffb976;
@@ -64,6 +68,18 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
     }
 
     html,
@@ -107,7 +123,7 @@
     }
 
     .title-text {
-      background: linear-gradient(135deg, var(--accent-blue) 0%, #a07eff 100%);
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-hover) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -137,15 +153,25 @@
     }
 
     .note a {
-      color: #b45309;
+      color: #9a4607;
       text-decoration: none;
-      border-bottom: 1px dashed #b45309;
+      border-bottom: 1px dashed #9a4607;
       font-weight: 600;
     }
 
     .note a:hover {
-      color: #d97706;
-      border-bottom-color: #d97706;
+      color: #7d3805;
+      border-bottom-color: #7d3805;
+    }
+
+    html.dark-mode .note a {
+      color: #f0a35e;
+      border-bottom-color: #f0a35e;
+    }
+
+    html.dark-mode .note a:hover {
+      color: #ffc48a;
+      border-bottom-color: #ffc48a;
     }
 
     .toolbar-switch {
@@ -169,18 +195,18 @@
 
     .toolbar-switch:hover {
       background: var(--accent-blue);
-      color: white;
+      color: var(--on-accent);
       border-color: var(--accent-blue);
     }
 
-    .toolbar-switch[aria-pressed="true"] {
+    #themeToggle {
       border-color: var(--accent-blue);
       color: var(--accent-blue);
-      background: rgba(108, 71, 255, 0.08);
+      background: rgba(var(--accent-blue-rgb), 0.08);
     }
 
-    .toolbar-switch:hover[aria-pressed="true"] {
-      color: white;
+    #themeToggle:hover {
+      color: var(--on-accent);
       background: var(--accent-blue);
     }
 
@@ -201,6 +227,10 @@
       border: 0;
       background: transparent;
       color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
       padding: 0.45rem 0.9rem;
       border-radius: 999px;
       cursor: pointer;
@@ -213,18 +243,18 @@
 
     .salary-mode-btn:hover {
       color: var(--accent-blue);
-      background: rgba(108, 71, 255, 0.1);
+      background: rgba(var(--accent-blue-rgb), 0.1);
     }
 
     .salary-mode-btn.active,
     .salary-mode-btn[aria-pressed="true"] {
       background: var(--accent-blue);
-      color: white;
-      box-shadow: 0 2px 6px rgba(108, 71, 255, 0.25);
+      color: var(--on-accent);
+      box-shadow: 0 2px 6px rgba(var(--accent-blue-rgb), 0.25);
     }
 
     .salary-mode-btn:hover[aria-pressed="true"] {
-      color: white;
+      color: var(--on-accent);
       background: var(--accent-blue-hover);
     }
 
@@ -243,6 +273,10 @@
       border: 0;
       background: transparent;
       color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
       padding: 0.4rem 0.85rem;
       border-radius: 999px;
       cursor: pointer;
@@ -255,18 +289,18 @@
 
     .retention-mode-btn:hover {
       color: var(--accent-blue);
-      background: rgba(108, 71, 255, 0.1);
+      background: rgba(var(--accent-blue-rgb), 0.1);
     }
 
     .retention-mode-btn.active,
     .retention-mode-btn[aria-pressed="true"] {
       background: var(--accent-blue);
-      color: white;
-      box-shadow: 0 2px 6px rgba(108, 71, 255, 0.25);
+      color: var(--on-accent);
+      box-shadow: 0 2px 6px rgba(var(--accent-blue-rgb), 0.25);
     }
 
     .retention-mode-btn:hover[aria-pressed="true"] {
-      color: white;
+      color: var(--on-accent);
       background: var(--accent-blue-hover);
     }
 
@@ -311,8 +345,8 @@
     }
 
     .compare-count-btn {
-      width: 2.2rem;
-      height: 2.2rem;
+      width: 2.5rem;
+      height: 2.5rem;
       border-radius: 999px;
       border: 1.5px solid var(--border-color);
       background: var(--bg-tertiary);
@@ -346,6 +380,10 @@
     }
 
     .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       padding: 0.6rem 1.4rem;
       border: 1.5px solid var(--border-color);
       background: var(--bg-secondary);
@@ -360,15 +398,20 @@
 
     .mode-btn:hover {
       border-color: var(--accent-blue);
-      background: rgba(108, 71, 255, 0.1);
+      background: rgba(var(--accent-blue-rgb), 0.1);
       color: var(--accent-blue);
     }
 
     .mode-btn.active {
       background: var(--accent-blue);
       border-color: var(--accent-blue);
-      color: white;
-      box-shadow: 0 2px 6px rgba(108, 71, 255, 0.25);
+      color: var(--on-accent);
+      box-shadow: 0 2px 6px rgba(var(--accent-blue-rgb), 0.25);
+    }
+
+    .mode-btn:hover.active {
+      background: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
     }
 
     .calculators {
@@ -458,12 +501,12 @@
     .salary-display-input:focus {
       border-color: var(--accent-blue);
       background: var(--bg-secondary);
-      box-shadow: 0 0 0 3px rgba(108, 71, 255, 0.12);
+      box-shadow: 0 0 0 3px rgba(var(--accent-blue-rgb), 0.18);
     }
 
     input[type="range"] {
       width: 100%;
-      height: 5px;
+      height: 6px;
       border-radius: 5px;
       background: var(--bg-tertiary);
       outline: none;
@@ -475,8 +518,8 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--accent-blue);
       cursor: pointer;
@@ -488,6 +531,11 @@
     input[type="range"]::-webkit-slider-thumb:hover {
       background: var(--accent-blue-hover);
       transform: scale(1.2);
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 4px;
     }
 
     .range-limits {
@@ -506,8 +554,8 @@
       margin-top: 0.9rem;
       padding: 0.85rem 1rem;
       border-radius: 0.85rem;
-      border: 1px solid rgba(108, 71, 255, 0.18);
-      background: rgba(108, 71, 255, 0.08);
+      border: 1px solid rgba(var(--accent-blue-rgb), 0.18);
+      background: rgba(var(--accent-blue-rgb), 0.08);
       color: var(--text-secondary);
       font-size: 0.88rem;
     }
@@ -526,6 +574,7 @@
       background: var(--bg-primary);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
+      min-height: 40px;
       padding: 0.6rem 0.75rem;
       border-radius: 0.5rem;
       font-size: 0.9rem;
@@ -536,7 +585,7 @@
     input[type="number"]:focus {
       outline: none;
       border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(108, 71, 255, 0.15);
+      box-shadow: 0 0 0 3px rgba(var(--accent-blue-rgb), 0.18);
     }
 
     .paycheck-buttons {
@@ -547,6 +596,10 @@
     }
 
     .paycheck-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
       padding: 0.5rem 1rem;
       font-size: 0.85rem;
       font-weight: 500;
@@ -562,13 +615,19 @@
     .paycheck-btn:hover {
       border-color: var(--accent-blue);
       color: var(--accent-blue);
-      background: rgba(108, 71, 255, 0.1);
+      background: rgba(var(--accent-blue-rgb), 0.1);
     }
 
     .paycheck-btn.active {
       background: var(--accent-blue);
       border-color: var(--accent-blue);
-      color: white;
+      color: var(--on-accent);
+    }
+
+    .paycheck-btn:hover.active {
+      background: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
+      color: var(--on-accent);
     }
 
     .fiscal-group {
@@ -584,9 +643,10 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
+      min-height: 40px;
       cursor: pointer;
       user-select: none;
-      padding: 0.05rem 0rem;
+      padding: 0.35rem 0.25rem;
       margin: 0;
       border: none;
       background: transparent;
@@ -707,6 +767,7 @@
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: 60px;
+      min-height: 40px;
       padding: 0.5rem 1.2rem;
       font-size: 0.85rem;
       font-weight: 500;
@@ -721,6 +782,7 @@
     .company-atep-input:focus {
       outline: none;
       border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(var(--accent-blue-rgb), 0.18);
     }
 
     .children-exact-input {
@@ -745,7 +807,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.45rem 0.75rem;
+      padding: 0.1rem 0.75rem;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: 999px;
@@ -760,6 +822,7 @@
 
     .withholding-rate-input {
       width: 5.25rem;
+      min-height: 36px;
       padding: 0;
       border: none;
       background: transparent;
@@ -769,8 +832,11 @@
 
     .withholding-rate-input:focus {
       outline: none;
-      border-color: transparent;
-      box-shadow: none;
+    }
+
+    .retention-manual-input:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(var(--accent-blue-rgb), 0.18);
     }
 
     .company-atep-input {
@@ -856,6 +922,9 @@
     .breakdown-summary {
       list-style: none;
       cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
     }
 
     .breakdown-summary::-webkit-details-marker {
@@ -959,15 +1028,19 @@
     }
 
     .segment-net {
-      background: linear-gradient(90deg, #0b8f6e, #2bbd9e);
+      background: linear-gradient(90deg, #087a5d, #0b8f6e);
     }
 
     .segment-ss {
-      background: linear-gradient(90deg, #a3a8b0, #c1c6d0);
+      background: linear-gradient(90deg, #6b7079, #7a7f89);
     }
 
     .segment-withholding {
-      background: linear-gradient(90deg, #ec8c49, #f5a97f);
+      background: linear-gradient(90deg, #b85618, #c96a28);
+    }
+
+    html.dark-mode .segment-net {
+      background: linear-gradient(90deg, #3dd0c7, #2bbd9e);
     }
 
     html.dark-mode .segment-ss {
@@ -1128,6 +1201,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-tertiary);
+      padding: 0.4rem 0;
     }
 
     .helper-summary:hover {
@@ -1144,6 +1218,35 @@
 
     .social-security-rows:empty {
       display: none;
+    }
+
+    .salary-display-input:focus-visible,
+    input[type="number"]:focus-visible,
+    select:focus-visible,
+    .children-exact-input:focus-visible,
+    .company-atep-input:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .calculator:hover,
+      .compare-count-btn:hover:not(:disabled),
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: none;
+      }
     }
 
     @media (max-width: 768px) {
@@ -1269,7 +1372,7 @@
           <button type="button" class="salary-mode-btn" data-salary-mode="net" aria-pressed="false">💱 Neto por
             paga</button>
         </div>
-        <button type="button" class="toolbar-switch" id="themeToggle" aria-pressed="true">
+        <button type="button" class="toolbar-switch" id="themeToggle">
           🌓 <span id="themeText">Modo claro</span>
         </button>
       </div>
@@ -1976,7 +2079,7 @@
 
     function getAdjustmentLabel(ajusteAnual) {
       if (Math.abs(ajusteAnual) < 0.5) {
-        return 'Sin ajuste con la retención actual';
+        return 'Diferencia mínima: sin regularización';
       }
 
       return ajusteAnual > 0
@@ -3585,10 +3688,10 @@
     function updateThemeToggle(theme) {
       if (theme === 'dark') {
         themeTextSpan.innerText = 'Modo claro';
-        themeToggle.setAttribute('aria-pressed', 'true');
+        themeToggle.setAttribute('aria-label', 'Activar modo claro');
       } else {
         themeTextSpan.innerText = 'Modo oscuro';
-        themeToggle.setAttribute('aria-pressed', 'false');
+        themeToggle.setAttribute('aria-label', 'Activar modo oscuro');
       }
     }
 
